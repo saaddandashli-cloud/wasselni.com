@@ -123,6 +123,50 @@ footer a{color:#fff;font-weight:500}footer p{margin:0}
 @media (max-width:760px){.shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;padding:6px 6px 22px;justify-items:unset}.shots li{min-width:68%;scroll-snap-align:center;transform:none!important}}
 @media (max-width:560px){ul.grid{grid-template-columns:1fr}body{font-size:16.5px}.logo small{display:none}.and{flex-direction:column;align-items:flex-start}.board{transform:none}[dir=rtl] .board{transform:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+
+/* demo */
+.demo{display:grid;grid-template-columns:auto 1fr;gap:44px;align-items:center;justify-content:center}
+.phone{position:relative;width:min(300px,70vw);aspect-ratio:348/752;border:2.5px solid var(--ink);border-radius:11%/5.1%;box-shadow:8px 8px 0 var(--ink);background:var(--ink);overflow:hidden;transform:rotate(-1.5deg)}
+[dir=rtl] .phone{box-shadow:-8px 8px 0 var(--ink);transform:rotate(1.5deg)}
+.phone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.phone img.on{opacity:1}
+.stepl{display:grid;gap:12px;max-width:430px}
+.stp{display:flex;align-items:center;gap:14px;text-align:start;font:600 17px/1.4 var(--body);color:var(--ink);background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:14px 16px;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .15s}
+[dir=rtl] .stp{box-shadow:-4px 4px 0 var(--ink)}
+.stp .nn{flex:none;width:36px;height:36px;border-radius:50%;background:var(--sky);border:2px solid var(--ink);display:grid;place-items:center;font:700 22px/1 var(--hand)}
+.stp[aria-pressed=true]{background:#FFF1B8}.stp[aria-pressed=true] .nn{background:var(--yellow)}
+.hint{margin:4px 2px 0;color:var(--coral);font-size:22px}
+/* calculator */
+.calc{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:stretch}
+.cbox{background:#fff;border:2.5px solid var(--ink);border-radius:24px;padding:24px;box-shadow:6px 6px 0 var(--ink)}
+[dir=rtl] .cbox{box-shadow:-6px 6px 0 var(--ink)}
+.cbox.res{background:#CFF5EA;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.fld{margin-bottom:20px}.fld:last-child{margin-bottom:0}
+.fld label{display:flex;justify-content:space-between;gap:12px;font:600 16px var(--body);margin-bottom:8px}
+.fld output{font:700 18px var(--body);color:var(--blue);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--blue);height:28px;cursor:pointer}
+.big{font:700 clamp(34px,5vw,48px)/1.1 var(--body);color:var(--ink);font-variant-numeric:tabular-nums}
+.big small{font-size:.4em;font-weight:600;color:var(--muted)}
+.rl{color:#2C4A44;font-size:15px;margin:0}
+.res .hand{font-size:24px;color:var(--coral)}
+.cn{color:var(--muted);font-size:13px;margin:14px 2px 0}
+/* get the app */
+.get{display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center;background:#DCE6FF;border:2.5px solid var(--ink);border-radius:26px;padding:30px;box-shadow:8px 8px 0 var(--ink)}
+[dir=rtl] .get{box-shadow:-8px 8px 0 var(--ink)}
+.qrb{background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:12px;width:190px;height:190px;transform:rotate(-2deg)}
+.qrb .qr{display:block;width:100%;height:100%}
+.get h2.sec{margin-bottom:10px}.get p{margin:0 0 18px;color:#2F3F5E}
+.qronly{display:block}
+/* reviews */
+.revs{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.revs li{background:#fff;border:2.5px solid var(--ink);border-radius:20px;padding:20px;box-shadow:4px 4px 0 var(--ink)}
+.revs q{display:block;font-size:16px;margin-bottom:10px}.revs cite{font:500 18px var(--hand);color:var(--muted);font-style:normal}
+.rate{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:#FFF1B8;border:2.5px solid var(--ink);border-radius:22px;padding:22px 26px}
+.rate h3{font:600 19px var(--body);margin:0 0 2px}.rate p{margin:0;color:#4a4020}.rate .btn{margin-inline-start:auto}
+.stars{color:var(--yellow);font-size:30px;letter-spacing:3px;-webkit-text-stroke:1.5px var(--ink)}
+@media (max-width:900px){.demo{grid-template-columns:1fr;justify-items:center}.calc{grid-template-columns:1fr}.revs{grid-template-columns:1fr}}
+@media (max-width:760px){.get{grid-template-columns:1fr;text-align:center;justify-items:center}.qrb{display:none}}
+@media (hover:none) and (pointer:coarse){.qrb{display:none}.get{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -160,8 +204,18 @@ footer a{color:#fff;font-weight:500}footer p{margin:0}
 <main>
  <section class="wrap" id="screens">
   <h2 class="sec">شاهد التطبيق</h2>
-  <ul class="shots"><li><img src="screen-1.jpg" width="348" height="752" loading="lazy" alt="مقارنة أسعار المشاوير في مكان واحد"></li><li><img src="screen-2.jpg" width="348" height="752" loading="lazy" alt="كل خيارات المشوار جنبًا إلى جنب"></li><li><img src="screen-3.jpg" width="348" height="752" loading="lazy" alt="حدّد وجهتك أو أعد استخدام بحث سابق"></li></ul>
+  <div class="demo"><div class="phone"><img class="on" src="screen-1.jpg" width="348" height="752" alt="مقارنة أسعار المشاوير في مكان واحد"><img class="" src="screen-2.jpg" width="348" height="752" loading="lazy" alt="كل خيارات المشوار جنبًا إلى جنب"><img class="" src="screen-3.jpg" width="348" height="752" loading="lazy" alt="حدّد وجهتك أو أعد استخدام بحث سابق"></div><div class="stepl"><button type="button" class="stp" aria-pressed="true"><span class="nn">1</span><span>مقارنة أسعار المشاوير في مكان واحد</span></button><button type="button" class="stp" aria-pressed="false"><span class="nn">2</span><span>كل خيارات المشوار جنبًا إلى جنب</span></button><button type="button" class="stp" aria-pressed="false"><span class="nn">3</span><span>حدّد وجهتك أو أعد استخدام بحث سابق</span></button><p class="hint hand">اضغط أي خطوة لتشاهد الشاشة</p></div></div>
  </section>
+<section class="wrap" id="calculator"><h2 class="sec">كم توفّر كل شهر؟</h2><p class="sub" style="margin-top:-14px">حرّك المؤشرات وشاهد التوفير التقريبي عند اختيار الأرخص.</p>
+  <div class="calc"><div class="cbox">
+   <div class="fld"><label for="c-rides">عدد المشاوير أسبوعيًا <output id="o-rides" for="c-rides">5</output></label><input id="c-rides" type="range" min="1" max="30" step="1" value="5"></div>
+   <div class="fld"><label for="c-fare">متوسط سعر المشوار (ر.س) <output id="o-fare" for="c-fare">35</output></label><input id="c-fare" type="range" min="10" max="150" step="1" value="35"></div>
+   <div class="fld"><label for="c-save">التوفير المتوقع لكل مشوار <output id="o-save" for="c-save">10%</output></label><input id="c-save" type="range" min="5" max="40" step="1" value="10"></div>
+   <p class="cn">تقدير توضيحي فقط؛ التوفير الفعلي يختلف حسب الرحلة والوقت والطلب.</p></div>
+   <div class="cbox res" aria-live="polite"><span class="hand">وفّر أكثر!</span>
+    <p class="rl">توفيرك الشهري المتوقع</p><div class="big"><span id="r-save">0</span> <small>ر.س</small></div>
+    <p class="rl">وفي السنة</p><div class="big"><span id="r-year">0</span> <small>ر.س</small></div>
+    <p class="rl">إنفاقك الشهري التقريبي: <b><span id="r-month">0</span> ر.س</b></p></div></div></section>
  <section class="wrap" id="features">
   <h2 class="sec">كل ما تحتاجه لاختيار المشوار المناسب</h2>
   <ul class="grid"><li class="f blue"><svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true"><path d="M6 17l9-9 7 7-9 9z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/></svg><h3>مقارنة الأسعار</h3><p>الأجرة التقديرية ووقت الوصول لعدة مزوّدين في شاشة واحدة.</p></li><li class="f yellow"><svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 20v-5l3-6h12l3 6v5M5 20h18M9 20v2M19 20v2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="16" r="1.4" fill="currentColor"/><circle cx="19" cy="16" r="1.4" fill="currentColor"/></svg><h3>فلاتر نوع المركبة</h3><p>اقتصادية، مريحة، رجال أعمال، XL، ودراجات نارية.</p></li><li class="f mint"><svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true"><path d="M9 5v18M9 5l-4 4M9 5l4 4M19 23V5M19 23l-4-4M19 23l4-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>رتّب حسب ما يهمك</h3><p>الأرخص سعرًا، أو الأسرع وصولًا، أو الأعلى تقييمًا.</p></li><li class="f coral"><svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 25s8-7 8-13a8 8 0 10-16 0c0 6 8 13 8 13z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="14" cy="12" r="3" fill="currentColor"/></svg><h3>بحث ذكي عن الأماكن</h3><p>إكمال تلقائي للعناوين وتحديد نقطة الانطلاق عبر GPS.</p></li><li class="f lilac"><svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 23s-9-5.5-9-12a5 5 0 019-3 5 5 0 019 3c0 6.500-9 12-9 12z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><h3>أماكن محفوظة</h3><p>المنزل والعمل وأماكنك المفضلة، مع سجل للبحث.</p></li><li class="f sky"><svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true"><path d="M7 21L21 7M11 7h10v10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>حجز بخطوة واحدة</h3><p>يفتح تطبيق المزوّد أو موقعه والانطلاق والوجهة معبّأتان.</p></li></ul>
@@ -171,6 +225,9 @@ footer a{color:#fff;font-weight:500}footer p{margin:0}
   <h2 class="sec">كيف يعمل</h2>
   <ol class="steps"><li><span class="n">1</span><h3>حدّد الوجهة</h3><p>اكتب الوجهة، وسيحدد وصلني موقعك تلقائيًا.</p></li><li><span class="n">2</span><h3>قارن العروض</h3><p>شاهد الأسعار التقديرية وأوقات الوصول ورتّبها كما تريد.</p></li><li><span class="n">3</span><h3>احجز عند المزوّد</h3><p>اضغط على العرض المناسب لتكمل الحجز في تطبيق المزوّد.</p></li></ol>
  </section>
+<section class="wrap" id="get"><div class="get"><div class="qrb" role="img" aria-label="رمز QR لتحميل تطبيق وصلني"><svg viewBox="0 0 35 35" class="qr"><path fill="#fff" d="M0 0h35v35h-35z"/><path class="qrline" stroke="#14213d" d="M1 1.5h7m5 0h2m4 0h4m1 0h1m2 0h7m-33 1h1m5 0h1m2 0h3m1 0h3m2 0h1m1 0h3m1 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m2 0h1m1 0h1m3 0h3m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h7m2 0h2m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h4m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h1m1 0h7m3 0h2m4 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m1 0h1m3 0h2m3 0h1m1 0h2m1 0h1m-25 1h1m1 0h5m3 0h1m2 0h6m3 0h3m1 0h5m-31 1h2m1 0h3m8 0h1m1 0h1m1 0h7m1 0h2m1 0h4m-32 1h1m1 0h1m1 0h2m2 0h1m1 0h1m3 0h1m1 0h1m2 0h1m1 0h1m2 0h2m1 0h1m1 0h2m-31 1h3m5 0h2m3 0h2m2 0h2m1 0h1m1 0h3m2 0h5m-32 1h2m1 0h1m1 0h1m1 0h1m1 0h2m3 0h1m1 0h2m1 0h1m3 0h2m1 0h3m-29 1h1m2 0h1m4 0h1m1 0h7m1 0h1m1 0h3m2 0h2m2 0h3m-33 1h1m1 0h1m1 0h1m1 0h1m1 0h2m2 0h3m2 0h1m2 0h2m3 0h2m2 0h1m1 0h1m-31 1h2m4 0h1m4 0h3m1 0h1m4 0h1m1 0h1m1 0h6m-30 1h3m2 0h2m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m2 0h2m1 0h1m1 0h2m3 0h1m-33 1h1m2 0h1m1 0h1m1 0h4m2 0h1m2 0h1m2 0h5m2 0h2m1 0h4m-32 1h1m4 0h4m4 0h3m1 0h1m3 0h1m1 0h1m2 0h2m1 0h2m-31 1h5m1 0h1m1 0h3m1 0h1m1 0h1m3 0h4m1 0h2m1 0h5m-30 1h1m2 0h3m1 0h3m3 0h2m1 0h3m3 0h2m1 0h3m-30 1h3m2 0h1m2 0h1m2 0h5m2 0h2m1 0h6m2 0h2m1 0h1m-33 1h1m1 0h5m1 0h1m1 0h2m2 0h5m2 0h1m2 0h1m2 0h5m-32 1h1m3 0h1m2 0h2m1 0h3m1 0h2m5 0h1m2 0h2m2 0h5m-33 1h1m2 0h4m1 0h1m3 0h2m1 0h1m1 0h1m4 0h1m1 0h5m2 0h1m-24 1h1m1 0h1m2 0h2m1 0h1m1 0h2m3 0h2m3 0h1m1 0h1m1 0h1m-33 1h7m2 0h2m1 0h5m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h1m3 0h2m2 0h1m1 0h1m1 0h5m3 0h5m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h2m5 0h1m1 0h1m3 0h6m1 0h1m-32 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h3m1 0h2m2 0h1m1 0h2m2 0h2m1 0h2m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h1m3 0h1m1 0h3m1 0h4m2 0h1m-31 1h1m5 0h1m3 0h2m4 0h1m3 0h2m1 0h1m4 0h3m-31 1h7m1 0h3m1 0h3m2 0h2m3 0h3m2 0h1m3 0h1"/></svg></div>
+   <div><h2 class="sec">حمّل التطبيق على آيفون</h2><p>امسح الرمز بكاميرا جوالك، أو اضغط الزر للانتقال إلى App Store.</p><a class="btn" href="https://apps.apple.com/sa/app/wasselni-app/id6795093161?l=ar">حمّل من App Store</a></div></div></section>
+<section class="wrap" id="reviews"><div class="rate"><span class="stars" aria-hidden="true">★★★★★</span><div><h3>رأيك يهمّنا</h3><p>جرّبت وصلني؟ تقييمك على App Store يساعد غيرك على اكتشاف التطبيق.</p></div><a class="btn" href="https://apps.apple.com/sa/app/wasselni-app/id6795093161?action=write-review">قيّم التطبيق</a></div></section>
  <section class="wrap faq-wrap" id="faq">
   <h2 class="sec">أسئلة شائعة</h2>
   <details><summary>ما هو وصلني؟</summary><p>تطبيق لمقارنة أسعار المشاوير ووقت الوصول بين عدة مزوّدين في المملكة، ثم الانتقال إلى المزوّد للحجز.</p></details><details><summary>هل التطبيق مجاني؟</summary><p>نعم. التطبيق مجاني ولا توجد فيه مشتريات داخل التطبيق.</p></details><details><summary>هل يتم الحجز داخل وصلني؟</summary><p>لا. وصلني يحوّلك إلى تطبيق المزوّد أو موقعه مع تعبئة الانطلاق والوجهة، ويتم الحجز هناك.</p></details><details><summary>هل الأسعار المعروضة نهائية؟</summary><p>الأسعار المعروضة تقديرية، والسعر النهائي يحدده المزوّد عند الحجز.</p></details><details><summary>هل أحتاج إلى حساب؟</summary><p>لا. يمكنك استخدام وضع الضيف، أو التسجيل بالبريد الإلكتروني أو Apple أو Google.</p></details><details><summary>على أي أجهزة يعمل؟</summary><p>على iPhone بنظام iOS 16.4 أو أحدث. نسخة Android غير متاحة حاليًا.</p></details><details><summary>هل يجمع التطبيق بياناتي؟</summary><p>وفق بطاقة الخصوصية في App Store، لا يجمع التطبيق بيانات. التفاصيل في سياسة الخصوصية.</p></details>
@@ -196,6 +253,29 @@ footer a{color:#fff;font-weight:500}footer p{margin:0}
  }
  chips.forEach(function(b){b.addEventListener('click',function(){mult=parseFloat(b.dataset.m);chips.forEach(function(x){x.setAttribute('aria-pressed',x===b)});render()})});
  seg.forEach(function(b){b.addEventListener('click',function(){key=b.dataset.k;seg.forEach(function(x){x.setAttribute('aria-pressed',x===b)});render()})});
+})();
+
+(function(){
+ var imgs=[].slice.call(document.querySelectorAll('.phone img')),btns=[].slice.call(document.querySelectorAll('.stp')),cur=0,timer;
+ function go(i){cur=i;imgs.forEach(function(m,k){m.classList.toggle('on',k===i)});btns.forEach(function(b,k){b.setAttribute('aria-pressed',k===i)})}
+ btns.forEach(function(b,i){b.addEventListener('click',function(){go(i);clearInterval(timer)})});
+ if(btns.length&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){timer=setInterval(function(){go((cur+1)%btns.length)},4500)}
+})();
+(function(){
+ var r=document.getElementById('c-rides');if(!r)return;
+ var f=document.getElementById('c-fare'),s=document.getElementById('c-save');
+ var F=function(n){return Math.round(n).toLocaleString('en-US')};
+ function upd(){
+  var rides=+r.value,fare=+f.value,sv=+s.value;
+  document.getElementById('o-rides').textContent=rides;
+  document.getElementById('o-fare').textContent=fare;
+  document.getElementById('o-save').textContent=sv+'%';
+  var month=rides*4.33*fare,save=month*sv/100;
+  document.getElementById('r-month').textContent=F(month);
+  document.getElementById('r-save').textContent=F(save);
+  document.getElementById('r-year').textContent=F(save*12);
+ }
+ [r,f,s].forEach(function(e){e.addEventListener('input',upd)});upd();
 })();
 </script>
 </body>
