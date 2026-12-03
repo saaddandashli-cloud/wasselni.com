@@ -2,12 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <url><loc>https://wasselni.com/</loc>
 <xhtml:link rel="alternate" hreflang="ar" href="https://wasselni.com/"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://wasselni.com/en/"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://wasselni.com/english.html"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://wasselni.com/"/>
 </url>
-<url><loc>https://wasselni.com/en/</loc>
+<url><loc>https://wasselni.com/english.html</loc>
 <xhtml:link rel="alternate" hreflang="ar" href="https://wasselni.com/"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://wasselni.com/en/"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://wasselni.com/english.html"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://wasselni.com/"/>
 </url>
 </urlset>
